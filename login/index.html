@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007DC3">
+<meta name="description" content="고속도로 전력공급망 지도 · 한국도로공사 담양지사 프로토타입(가상 데이터)">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 전력지도">
+<title>AI 전력지도</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css?v=c37e8859af">
+<script>window.PGA_BUILD={"target":"pwa","version":"0.1.0","hash":"c37e8859af","builtAt":"2026-12-11T23:18:36.644Z","cloud":true};</script>
+<script src="app.js?v=c37e8859af" defer></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px;font-size:18px">이 앱을 쓰려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (err) { console.warn('서비스 워커 등록 실패', err); });
+  });
+}
+</script>
+</body>
+</html>
