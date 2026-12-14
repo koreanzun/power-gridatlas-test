@@ -1,0 +1,31 @@
+# 로그인 판(login/)을 Firebase Hosting(https://ai-power-map.web.app)에도 올립니다.
+# 회사 PC에서 github.io가 막혀 있어 같은 앱을 구글 주소로도 엽니다(2026-12-14).
+# 필요한 비밀값: 저장소 Settings → Secrets and variables → Actions → FIREBASE_SERVICE_ACCOUNT
+#   (Firebase 콘솔 → 프로젝트 설정 → 서비스 계정 → 새 비공개 키 생성으로 받은 JSON 내용 전체)
+name: Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths: ['login/**', 'firebase.json', '.github/workflows/firebase-hosting.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 비밀값 확인
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT 비밀값이 없습니다"; exit 1; fi
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ai-power-map
+          channelId: live
