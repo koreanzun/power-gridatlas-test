@@ -1,6 +1,6 @@
 // 서비스 워커 (scripts/build.mjs가 만듦): 앱 화면(셸) 캐시 우선
-const CACHE = "pga-shell-0.30.1-07854a3aef";
-const SHELL = ["./","index.html","app.js?v=07854a3aef","app.css?v=07854a3aef","manifest.webmanifest","icons/apple-touch-icon.png","icons/favicon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png"];
+const CACHE = "pga-shell-0.30.2-743775fca3";
+const SHELL = ["./","index.html","app.js?v=743775fca3","app.css?v=743775fca3","manifest.webmanifest","icons/apple-touch-icon.png","icons/favicon-32.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-192.png","icons/icon-maskable-512.png"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
